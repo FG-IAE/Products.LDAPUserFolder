@@ -191,6 +191,10 @@ class LDAPDelegate(Persistent):
                 user_dn = user_pwd = ''
 
         conn = getResource(f'{self._hash}-connection')
+
+        if user_dn == user_pwd == '':
+            return conn
+
         try:
             conn.simple_bind_s(user_dn, user_pwd)
             conn.search_s(self.u_base, self.BASE, '(objectClass=*)')
