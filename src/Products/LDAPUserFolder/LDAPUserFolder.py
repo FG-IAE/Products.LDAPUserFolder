@@ -946,7 +946,7 @@ class LDAPUserFolder(BasicUserFolder):
                 rec_dict['sn'] = rec_dict['cn'] = ''
 
                 for key, val in res_dicts[i].items():
-                    rec_dict[key] = val[0]
+                    rec_dict[key] = ';'.join(val)
 
                 rec_dict['dn'] = dn
 
